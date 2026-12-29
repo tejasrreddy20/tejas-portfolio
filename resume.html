@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Tejas R Reddy</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">TEJAS<span>.</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="resume.html" class="active">Resume</a>
+        <a href="biodata.html">Bio-Data</a>
+        <button id="theme-toggle" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="reveal">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h1>Tejas R Reddy</h1>
+          <p class="meta">
+            Bengaluru – 560049 | +91 7019107553 |
+            <a href="mailto:tejasr.cse24@cmrit.ac.in">tejasr.cse24@cmrit.ac.in</a> |
+            <a href="https://github.com/tejasrreddy20" target="_blank">GitHub</a>
+          </p>
+        </div>
+        <div class="btn-group" style="margin-top:0;">
+          <button id="expand-all" class="btn btn-outline" type="button">Expand All Projects</button>
+          <button onclick="window.print()" class="btn btn-primary" type="button">Print Resume</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title">Career Objective</h2>
+      <div class="card">
+        <p>
+          Aspiring Software Engineer with solid command over Java, Python, C++, Data Structures,
+          Algorithms, and DBMS. Proven ability to design, develop, and deploy practical full-stack
+          and embedded software solutions. Eager to take on challenging engineering problems and
+          contribute immediately to a fast-paced development team.
+        </p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title">Academic Qualification</h2>
+      <table class="data-table">
+        <tr>
+          <th>Bachelor of Engineering (CSE)</th>
+          <td>CMR Institute of Technology, Bengaluru — CGPA: 7.5 (2028, Pursuing)</td>
+        </tr>
+        <tr>
+          <th>12th Grade – Science</th>
+          <td>Narayana PU College, Bengaluru — 89% (2024)</td>
+        </tr>
+        <tr>
+          <th>10th Grade</th>
+          <td>Little Flower Public School, Bengaluru — 70% (2022)</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Programming Languages</h3>
+          <p><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">Java</span></p>
+        </div>
+        <div class="card">
+          <h3>Web &amp; Databases</h3>
+          <p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">SQL</span></p>
+        </div>
+        <div class="card">
+          <h3>Core CS &amp; OS</h3>
+          <p><span class="tag">DSA</span><span class="tag">OOPS</span><span class="tag">RBAC</span><span class="tag">Windows</span><span class="tag">Linux</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title">Projects <span class="meta" style="font-weight:400;">(Click any project to expand)</span></h2>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="fullstack" type="button">Full-Stack / DBMS</button>
+        <button class="filter-btn" data-filter="embedded" type="button">Embedded / IoT</button>
+      </div>
+
+      <div class="card project-card" data-category="embedded" style="margin-bottom:14px;">
+        <div class="project-header">
+          <div>
+            <h3>Car Parking Allotment System</h3>
+            <p class="meta">Automated Slot Allocation &amp; Vehicle Tracking System | C/C++, Arduino IDE, IR Sensors, Servo Motors, LCD Display, Embedded C</p>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="project-details">
+          <ul>
+            <li>Developed a hardware-software integrated parking management system to automate slot detection, vehicle entry-exit control, and space allocation.</li>
+            <li>Designed real-time sensor logic using IR sensors to detect vehicle presence and accurately track available parking slots.</li>
+            <li>Implemented automated gate control with servo motors triggered upon vehicle detection and slot availability verification.</li>
+            <li>Built live status display interfaces on an I2C LCD screen to guide drivers to open spaces and prevent overcrowding.</li>
+            <li>Integrated hardware components and microcontroller firmware to ensure reliable, low-latency operation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card project-card" data-category="fullstack" style="margin-bottom:14px;">
+        <div class="project-header">
+          <div>
+            <h3>Gym Management System</h3>
+            <p class="meta">Member Registration, Subscription &amp; Workout Tracking Platform | Python, Flask, MySQL, SQL, HTML, CSS, Bootstrap, JavaScript, REST APIs</p>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="project-details">
+          <ul>
+            <li>Developed a full-stack database-driven web application to streamline gym member registration, membership plans, trainer assignments, and daily operations.</li>
+            <li>Designed a normalized relational database using MySQL with tables for members, plans, trainers, attendance, and billing along with foreign-key constraints and triggers.</li>
+            <li>Implemented backend functionality using Python and Flask, including role-based access control for administrators, trainers, and reception staff.</li>
+            <li>Built REST APIs and interactive web interfaces to manage member renewals, track attendance, and log workout or billing records.</li>
+            <li>Integrated administrative dashboards and payment/expiry summaries to monitor active memberships and overdue renewals.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card project-card" data-category="fullstack">
+        <div class="project-header">
+          <div>
+            <h3>Hardware Stock Management System</h3>
+            <p class="meta">Real-Time Inventory &amp; Supplier Tracking Platform | Python, Flask, MySQL, SQL, HTML, CSS, JavaScript, JSON</p>
+          </div>
+          <span class="toggle-icon">+</span>
+        </div>
+        <div class="project-details">
+          <ul>
+            <li>Developed a full-stack inventory management web application to streamline stock tracking, supplier records, and restock workflows for hardware and building materials.</li>
+            <li>Designed a relational database using MySQL with normalized tables, foreign-key constraints, and stock movement logs for accurate item tracking.</li>
+            <li>Implemented backend functionality using Python and Flask, including role-based access control for admins and staff with real-time stock updates.</li>
+            <li>Built interactive web interfaces and APIs to add/update inventory items, filter low-stock goods, and review transaction history.</li>
+            <li>Integrated low-stock alerts and summary analytics to support timely procurement and prevent stockouts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title">Co-Curricular &amp; Extra-Curricular</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Patent</h3>
+          <p>Adaptive solar panel soiling and tilt adjustment rail.</p>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <p>Programming in Java — INFOSYS<br>Beginning C++ Programming — Udemy</p>
+        </div>
+        <div class="card">
+          <h3>Sports</h3>
+          <p>Active cricket player.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Tejas R Reddy.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
