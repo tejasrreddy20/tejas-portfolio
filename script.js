@@ -1,11 +1,10 @@
 $(document).ready(function () {
-  // 1. Load saved theme preference across pages
+  // Persistent theme across pages
   if (localStorage.getItem("theme") === "dark") {
     $("body").addClass("dark-mode");
     $("#theme-toggle").text("Light Mode");
   }
 
-  // Toggle dark/light mode
   $("#theme-toggle").on("click", function () {
     $("body").toggleClass("dark-mode");
     const isDark = $("body").hasClass("dark-mode");
@@ -13,44 +12,51 @@ $(document).ready(function () {
     localStorage.setItem("theme", isDark ? "dark" : "light");
   });
 
-  // 2. Staggered fade-in animation for page sections
-  $(".reveal").each(function (index) {
-    $(this).delay(120 * index).fadeIn(500);
+  // Staggered reveal
+  $(".reveal").each(function (i) {
+    $(this).delay(110 * i).fadeIn(460, function () {
+      // Animate skill meters once visible
+      $(this).find(".meter-fill").each(function () {
+        const target = $(this).data("level");
+        $(this).css("width", target + "%");
+      });
+    });
   });
 
-  // 3. Accordion slideToggle for project cards on resume.html
+  // Scroll progress bar
+  $(window).on("scroll", function () {
+    const scrollTop = $(window).scrollTop();
+    const docHeight = $(document).height() - $(window).height();
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    $(".progress-fill").css("width", pct + "%");
+  });
+
+  // Project accordion
   $(".project-card").on("click", function () {
-    const details = $(this).find(".project-details");
-    const icon = $(this).find(".toggle-icon");
-    details.stop(true, true).slideToggle(250);
-    icon.text(icon.text() === "+" ? "−" : "+");
+    const body = $(this).find(".project-body");
+    const sign = $(this).find(".toggle-sign");
+    body.stop(true, true).slideToggle(240);
+    sign.text(sign.text() === "+" ? "−" : "+");
   });
 
-  // Expand all / Collapse all projects button
-  $("#expand-all").on("click", function () {
-    const shouldExpand = $(this).text() === "Expand All Projects";
-    if (shouldExpand) {
-      $(".project-details").slideDown(250);
-      $(".toggle-icon").text("−");
-      $(this).text("Collapse All Projects");
-    } else {
-      $(".project-details").slideUp(250);
-      $(".toggle-icon").text("+");
-      $(this).text("Expand All Projects");
-    }
-  });
-
-  // 4. Filter projects by category on resume.html
-  $(".filter-btn").on("click", function () {
-    const filter = $(this).data("filter");
-    $(".filter-btn").removeClass("active");
+  // Filter chips
+  $(".filter-chip").on("click", function (e) {
+    e.stopPropagation();
+    const cat = $(this).data("filter");
+    $(".filter-chip").removeClass("active");
     $(this).addClass("active");
-
-    if (filter === "all") {
-      $(".project-card").fadeIn(250);
+    if (cat === "all") {
+      $(".project-card").fadeIn(220);
     } else {
       $(".project-card").hide();
-      $('.project-card[data-category="' + filter + '"]').fadeIn(250);
+      $('.project-card[data-category="' + cat + '"]').fadeIn(220);
     }
+  });
+
+  // Copy contact helper with toast feedback
+  $(".copy-btn").on("click", function () {
+    const text = $(this).data("copy");
+    navigator.clipboard?.writeText(text);
+    $(".toast").text("Copied: " + text).stop(true, true).fadeIn(200).delay(1600).fadeOut(300);
   });
 });
