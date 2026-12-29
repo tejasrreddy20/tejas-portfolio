@@ -8,12 +8,15 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+
   <nav class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">TEJAS<span>.</span></a>
+      <a href="index.html" class="brand"><span class="brand-mark">TR</span>TEJAS R REDDY</a>
       <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="resume.html">Resume</a>
+        <a href="index.html">Overview</a>
+        <a href="resume.html">Resume (P.1)</a>
+        <a href="resume-page2.html">Resume (P.2)</a>
         <a href="biodata.html" class="active">Bio-Data</a>
         <button id="theme-toggle" type="button">Dark Mode</button>
       </div>
@@ -22,76 +25,33 @@
 
   <main class="container">
     <section class="reveal">
-      <h1 style="margin-bottom:6px;">Bio-Data</h1>
-      <p class="meta" style="margin-bottom:20px;">Personal &amp; Contact Information</p>
-
-      <table class="data-table">
-        <tr>
-          <th>Full Name</th>
-          <td>Tejas R Reddy</td>
-        </tr>
-        <tr>
-          <th>Date of Birth</th>
-          <td>17/05/2006</td>
-        </tr>
-        <tr>
-          <th>Gender</th>
-          <td>Male</td>
-        </tr>
-        <tr>
-          <th>Nationality</th>
-          <td>Indian</td>
-        </tr>
-        <tr>
-          <th>Linguistic Competency</th>
-          <td>English, Kannada, Telugu</td>
-        </tr>
-        <tr>
-          <th>Hobbies</th>
-          <td>Playing cricket, Photography</td>
-        </tr>
-        <tr>
-          <th>Residential Address</th>
-          <td>#04, S V Residency, Sudarshan Layout, Seegehalli, Bengaluru – 560049</td>
-        </tr>
-        <tr>
-          <th>Mobile Number</th>
-          <td>+91 7019107553</td>
-        </tr>
-        <tr>
-          <th>Email IDs</th>
-          <td>
-            <a href="mailto:tejasr.cse24@cmrit.ac.in">tejasr.cse24@cmrit.ac.in</a><br>
-            <a href="mailto:tejasrreddy20@gmail.com">tejasrreddy20@gmail.com</a>
-          </td>
-        </tr>
-        <tr>
-          <th>Profiles</th>
-          <td>
-            <a href="https://github.com/tejasrreddy20" target="_blank">GitHub (tejasrreddy20)</a> ·
-            <a href="#" target="_blank">LinkedIn</a> ·
-            <a href="#" target="_blank">LeetCode</a>
-          </td>
-        </tr>
+      <span class="eyebrow">Personal Record</span>
+      <h1>Bio-Data</h1>
+      <table class="data-table" style="margin-top:16px;">
+        <tr><th>Full Name</th><td>Tejas R Reddy</td></tr>
+        <tr><th>Date of Birth</th><td>17/05/2006</td></tr>
+        <tr><th>Gender</th><td>Male</td></tr>
+        <tr><th>Nationality</th><td>Indian</td></tr>
+        <tr><th>Languages</th><td>English, Kannada, Telugu</td></tr>
+        <tr><th>Hobbies</th><td>Playing cricket, Photography</td></tr>
+        <tr><th>Address</th><td>#04, S V Residency, Sudarshan Layout, Seegehalli, Bengaluru – 560049</td></tr>
+        <tr><th>Mobile</th><td>+91 7019107553 <button type="button" class="btn btn-ghost copy-btn" style="padding:3px 9px; font-size:0.78rem; margin-left:8px;" data-copy="+91 7019107553">Copy</button></td></tr>
+        <tr><th>Emails</th><td>tejasr.cse24@cmrit.ac.in · tejasrreddy20@gmail.com</td></tr>
+        <tr><th>GitHub</th><td><a href="https://github.com/tejasrreddy20" target="_blank">github.com/tejasrreddy20</a></td></tr>
       </table>
     </section>
 
     <section class="reveal">
-      <h2 class="section-title">Declaration</h2>
+      <h2 class="section-title"><span class="section-num">02</span> Declaration</h2>
       <div class="card">
-        <p>
-          I hereby declare that all the information furnished above is true, complete, and correct
-          to the best of my knowledge and belief.
-        </p>
-        <p style="margin-top:16px;"><strong>Place:</strong> Bengaluru<br><strong>Signature:</strong> Tejas R Reddy</p>
+        <p>I hereby declare that the details above are true and accurate to the best of my knowledge.</p>
+        <p style="margin-top:12px;"><strong>Place:</strong> Bengaluru · <strong>Signature:</strong> Tejas R Reddy</p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">&copy; 2026 Tejas R Reddy.</div>
-  </footer>
-
+  <div class="toast"></div>
+  <footer><div class="container">Tejas R Reddy · Bio-Data</div></footer>
   <script src="script.js"></script>
 </body>
 </html>
